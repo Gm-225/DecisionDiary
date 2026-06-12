@@ -1,0 +1,24 @@
+﻿# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-electron/
+build/
+
+# Release (large binaries, not for git)
+release/
+
+# Logs
+*.log
+
+# TypeScript build info
+*.tsbuildinfo
+
+# OS files
+Thumbs.db
+Desktop.ini
+
+# IDE
+.vscode/
+.idea/

@@ -14,6 +14,7 @@ export interface EventNode {
   title: string;
   note?: string;
   impact?: "positive" | "neutral" | "negative";
+  priority?: "urgent" | "important" | "normal" | "low";
   createdAt: string;
 }
 
@@ -78,11 +79,135 @@ export interface WeeklyStats {
   sentiment: "positive" | "neutral" | "negative";
 }
 
+// === Personal Profile ===
+export interface PersonalityAnswer {
+  questionId: string;
+  answer: string;
+  score?: number;
+  answeredAt: string;
+}
+
+export interface UserBasicInfo {
+  nickname: string;
+  age: string;
+  gender: string;
+  city: string;
+  education: string;
+  occupation: string;
+  income: string;
+  maritalStatus: string;
+  skills: string;
+  goals: string;
+  challenges: string;
+  updatedAt: string;
+}
+
+export interface PersonalityProfile {
+  id: string;
+  completedAt: string;
+  answers: PersonalityAnswer[];
+  traits: {
+    openness: number;
+    conscientiousness: number;
+    extraversion: number;
+    agreeableness: number;
+    neuroticism: number;
+  };
+  mbtiEstimate: string;
+  summary: string;
+  strengths: string[];
+  weaknesses: string[];
+  aiInsight?: string;
+}
+
+export interface ProfileTimeline {
+  profiles: PersonalityProfile[];
+  latestGoal?: string;
+  latestSkills?: string[];
+}
+
+// === News Feed ===
+export interface NewsItem {
+  id: string;
+  title: string;
+  summary: string;
+  source: string;
+  url: string;
+  category: "policy" | "opportunity" | "tech" | "market" | "employment" | "consumer" | "ai" | "programming" | "platform" | "web3" | "hardware";
+  region: "domestic" | "international";
+  impact?: string;
+  action?: string;
+  fetchedAt: string;
+}
+
+// === Decision Evaluation ===
+export interface DecisionRequest {
+  id: string;
+  title: string;
+  description: string;
+  context: string;
+  createdAt: string;
+}
+
+export interface DecisionEvaluation {
+  id: string;
+  requestId: string;
+  feasibility: "high" | "medium" | "low";
+  recommendation: "do" | "caution" | "avoid";
+  score: number;
+  pros: string[];
+  cons: string[];
+  risks: string[];
+  opportunities: string[];
+  actionPlan: string[];
+  externalFactors: string[];
+  personalFit: string;
+  aiSummary: string;
+  evaluatedAt: string;
+}
+
+// === Daily Schedule ===
+export interface ScheduleBlock {
+  id: string;
+  timeSlot: string;
+  title: string;
+  category: "work" | "life" | "growth" | "rest";
+  priority: "high" | "medium" | "low";
+  description: string;
+  completed?: boolean;
+  failed?: boolean;
+}
+
+export interface DailySchedule {
+  date: string;
+  blocks: ScheduleBlock[];
+  macroGoal: string;
+  microTasks: string[];
+  generatedAt: string;
+}
+
+export interface WeeklyPlan {
+  weekStart: string;
+  weekEnd: string;
+  dailySchedules: DailySchedule[];
+  macroVision: string;
+  milestones: string[];
+  generatedAt: string;
+}
+
+// === Extended AppData ===
 export interface AppData {
   entries: JournalEntry[];
   events: EventNode[];
   reviews: ReviewItem[];
   profileHistory: ProfileSnapshot[];
   latestPlan?: DecisionPlan;
+  userBasicInfo?: UserBasicInfo;
+  personalityProfile?: PersonalityProfile;
+  personalityTimeline?: PersonalityProfile[];
+  newsCache?: NewsItem[];
+  decisions?: DecisionRequest[];
+  evaluations?: DecisionEvaluation[];
+  weeklyPlan?: WeeklyPlan;
   onboardingDone?: boolean;
 }
