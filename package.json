@@ -1,0 +1,61 @@
+{
+    "name":  "decision-diary",
+    "version":  "0.3.0",
+    "private":  true,
+    "main":  "dist-electron/main.js",
+    "description":  "Decision diary desktop app for personal planning, forecasting, and decision support.",
+    "author":  "OpenAI",
+    "scripts":  {
+                    "dev":  "vite",
+                    "build":  "tsc -b \u0026\u0026 vite build \u0026\u0026 tsc -p electron/tsconfig.node.json",
+                    "start":  "npm run build \u0026\u0026 electron .",
+                    "build:win":  "npm run build \u0026\u0026 electron-builder --win",
+                    "build:win:installer":  "$env:electron_config_cache=\"$env:LOCALAPPDATA\\electron\\Cache\"; npm run build; electron-builder --win nsis --x64",
+                    "pack:win":  "node scripts/pack-win64.js"
+                },
+    "dependencies":  {
+                         "react":  "^18.3.1",
+                         "react-dom":  "^18.3.1",
+                         "uuid":  "^11.1.0"
+                     },
+    "devDependencies":  {
+                            "@types/react":  "^18.3.12",
+                            "@types/react-dom":  "^18.3.1",
+                            "@types/uuid":  "^10.0.0",
+                            "@vitejs/plugin-react":  "^4.3.4",
+                            "electron":  "^35.7.5",
+                            "electron-builder":  "^26.15.2",
+                            "typescript":  "^5.6.3",
+                            "vite":  "^6.3.4"
+                        },
+    "build":  {
+                  "productName":  "Decision Diary",
+                  "appId":  "com.decisiondiary.app",
+                  "directories":  {
+                                      "output":  "release"
+                                  },
+                  "files":  [
+                                "dist/**/*",
+                                "dist-electron/**/*",
+                                "package.json"
+                            ],
+                  "win":  {
+                              "target":  [
+                                             {
+                                                 "target":  "nsis",
+                                                 "arch":  [
+                                                              "x64"
+                                                          ]
+                                             }
+                                         ],
+                              "icon":  "build/icon.ico"
+                          },
+                  "nsis":  {
+                               "oneClick":  false,
+                               "allowToChangeInstallationDirectory":  true,
+                               "perMachine":  false,
+                               "shortcutName":  "Decision Diary"
+                           }
+              },
+    "type":  "module"
+}
